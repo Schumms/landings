@@ -522,8 +522,8 @@ document.querySelectorAll('.cform').forEach(function(form){
       .then(function(res){return res.json();})
       .then(function(data){
         if(data.errors){showError(true);submitBtn.disabled=false;submitBtn.textContent=label;return;}
-        if(data.redirectUri){window.location.href=data.redirectUri;return;}
-        form.hidden=true;if(doneEl)doneEl.hidden=false;submitBtn.disabled=false;submitBtn.textContent=label;
+        // Dankesseite (Katrina, Nov 2026): Weiterleitung nach erfolgreichem Absenden
+        window.location.href='https://go.schumms.com/danke-terminanfrage-schumm-und-roesch-x-vitra';
       })
       .catch(function(){showError(true);submitBtn.disabled=false;submitBtn.textContent=label;});
   });
