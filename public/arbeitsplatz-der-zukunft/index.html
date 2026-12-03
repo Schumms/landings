@@ -517,7 +517,12 @@ document.querySelectorAll('.cform').forEach(function(form){
     submitBtn.disabled=true;submitBtn.textContent='Wird gesendet …';
     // Map HTML field names to HubSpot internal property names (salutation → anrede, verified live)
     var fieldMap={'salutation':'anrede','firstname':'firstname','lastname':'lastname','company':'company','email':'email','phone':'phone','preferred_date':'preferred_date','preferred_time':'preferred_time'};
-    var payload={fields:fields.map(function(name){return {name:fieldMap[name]||name,value:val(name)};}),context:{pageUri:location.href,pageName:document.title}};
+    // Consent-Übergabe an HubSpot (Timo, Dez 2026): Die DSGVO-Einwilligung (Checkbox) wird als
+    // legalConsentOptions.consent übermittelt. Nur so verarbeitet HubSpot beim Forms-API-Absenden
+    // das Kommunikationsabonnement "One to One" (Legitimate-Interest-Konfiguration des Formulars).
+    var consentText=(form.querySelector('label.checkfield')||{textContent:''}).textContent||'';
+    consentText=consentText.replace(/\s+/g,' ').trim();
+    var payload={fields:fields.map(function(name){return {name:fieldMap[name]||name,value:val(name)};}),context:{pageUri:location.href,pageName:document.title},legalConsentOptions:{consent:{consentToProcess:true,text:consentText,communications:[]}}};
     fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(res){return res.json();})
       .then(function(data){
