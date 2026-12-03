@@ -515,9 +515,19 @@ document.querySelectorAll('.cform').forEach(function(form){
     if(!complete){showError(true);return;}
     showError(false);
     submitBtn.disabled=true;submitBtn.textContent='Wird gesendet …';
-    // Map HTML field names to HubSpot internal property names (salutation → anrede, verified live)
-    var fieldMap={'salutation':'anrede','firstname':'firstname','lastname':'lastname','company':'company','email':'email','phone':'phone','preferred_date':'preferred_date','preferred_time':'preferred_time'};
-    var payload={fields:fields.map(function(name){return {name:fieldMap[name]||name,value:val(name)};}),context:{pageUri:location.href,pageName:document.title}};
+    // Map HTML field names to HubSpot internal property names. wunschdatum/uhrzeit sind die echten
+    // Feldnamen des HubSpot-Formulars f9b6015b (live verifiziert Dez 2026) — preferred_date/preferred_time
+    // wurden von HubSpot STILL VERWORFEN (Wunschtermin ging bisher bei jedem Absenden verloren!).
+    var fieldMap={'salutation':'anrede','firstname':'firstname','lastname':'lastname','company':'company','email':'email','phone':'phone','preferred_date':'wunschdatum','preferred_time':'uhrzeit'};
+    // Consent + One-to-One-Abo an HubSpot (Timo, Dez 2026): DSGVO-Einwilligung als legalConsentOptions.
+    // WICHTIG (live gegen HubSpot verifiziert, Dez 2026): Das Kommunikationsabonnement "One to One"
+    // wird NUR gesetzt, wenn es explizit im communications-Array steht — consentToProcess allein
+    // reicht NICHT. ID-Zuordnung verifiziert über Opt-out-Property-Labels (Portal 146949753):
+    // One to One = 1319262014, Marketing Information = 1319262017 (NICHT setzen — DSGVO!),
+    // Veranstaltungsteilnahme = 1733040882, Customer Service = 2016215758.
+    var consentText=(form.querySelector('label.checkfield')||{textContent:''}).textContent||'';
+    consentText=consentText.replace(/\s+/g,' ').trim();
+    var payload={fields:fields.map(function(name){return {name:fieldMap[name]||name,value:val(name)};}),context:{pageUri:location.href,pageName:document.title},legalConsentOptions:{consent:{consentToProcess:true,text:consentText,communications:[{value:true,subscriptionTypeId:1319262014,text:consentText}]}}};
     fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(res){return res.json();})
       .then(function(data){
