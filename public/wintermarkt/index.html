@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wintermarkt bei Schumm &amp; Rösch — Danke an Hersteller</title>
-<meta name="description" content="Winterzauber bei Schumm und Rösch: Unser Wintermarkt als Dank an alle Hersteller und Partner. Mi, 09.12.2026, 13–18 Uhr, Eventfläche Wiesbaden. Jetzt zusagen.">
+<meta name="description" content="Winterzauber bei Schumm und Rösch: Unser Wintermarkt als Dank an alle Hersteller und Partner. Mi, 09.12.2026, 13–18 Uhr, Eventfläche Wiesbaden. Leider ausgebucht.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://landing.schumms.com/wintermarkt/">
 
@@ -181,6 +181,8 @@ img { max-width: 100%; }
 #anmeldung .success-box .success-title { font-weight: 900; font-size: 1.125rem; text-transform: uppercase; margin-bottom: 8px; }
 #anmeldung .success-box .success-text { color: var(--text-secondary); font-size: 0.9375rem; }
 #anmeldung .error-box { color: var(--wm-accent); font-size: 0.875rem; margin-top: 16px; display: none; }
+#sr-nav .btn-dark--soldout { background: rgba(255,255,255,0.16); color: #fff; cursor: default; }
+#sr-hero .btn-hero--soldout { background: rgba(20,32,28,0.55); color: #fff; cursor: default; border: 1.5px solid rgba(255,255,255,0.4); }
 
 /* ── Footer ────────────────────────────────────────── */
 #sr-footer { background: var(--sur-ink); color: #fff; padding: 48px 40px; }
@@ -226,7 +228,7 @@ img { max-width: 100%; }
 
 <header id="sr-nav">
   <img src="/wintermarkt/images/sur-logo-white.webp" alt="Schumm und Rösch" width="1000" height="84" style="height:21px;width:auto;display:block" loading="eager" decoding="async">
-  <a class="btn-dark" href="#anmeldung">Zusagen</a>
+  <span class="btn-dark btn-dark--soldout">Ausgebucht</span>
 </header>
 
 <main>
@@ -246,7 +248,7 @@ img { max-width: 100%; }
         <span class="dot" aria-hidden="true">·</span>
         <span>Eventfläche, Borsigstraße 20, Wiesbaden</span>
       </div>
-      <a class="btn-hero" href="#anmeldung">Ich komme vorbei →</a>
+      <span class="btn-hero btn-hero--soldout">Ausgebucht — alle Plätze sind vergeben</span>
     </div>
   </section>
 
@@ -325,53 +327,12 @@ img { max-width: 100%; }
 
   <!-- Anmeldung -->
   <section id="anmeldung" aria-label="Anmeldung">
-    <span class="eyebrow eyebrow--accent">Zusage</span>
-    <h2>Ich komme vorbei.</h2>
-    <p class="signup-intro">Damit genug Glühwein und Waffelteig da ist, lass uns wissen, ob du dabei bist. Wir freuen uns auf dich.</p>
-
-    <div id="wm-success" class="success-box" style="display:none;">
-      <div class="success-title">Danke — der Glühwein wartet!</div>
-      <div class="success-text">Wir sehen uns am 09.12. zwischen 13 und 18 Uhr.</div>
+    <span class="eyebrow eyebrow--accent">Status</span>
+    <h2>Leider ausgebucht.</h2>
+    <div class="success-box">
+      <div class="success-title">Danke für die große Resonanz!</div>
+      <div class="success-text">Alle Plätze für unseren Wintermarkt sind vergeben. Wenn du trotzdem gerne dabei wärst, schreib uns kurz an <a href="mailto:hello@schumms.com">hello@schumms.com</a> — wir schauen, was sich machen lässt.</div>
     </div>
-
-    <form id="wm-form" class="cform" novalidate>
-      <div class="cform__field">
-        <label class="cform__label" for="wm-anrede">Anrede</label>
-        <select class="cform__select" id="wm-anrede" name="anrede" required>
-          <option value="">Bitte auswählen</option>
-          <option value="Frau">Frau</option>
-          <option value="Herr">Herr</option>
-          <option value="Divers">Divers</option>
-        </select>
-      </div>
-      <div class="cform__field">
-        <label class="cform__label" for="wm-firstname">Vorname</label>
-        <input class="cform__input" id="wm-firstname" name="firstname" type="text" autocomplete="given-name" required>
-      </div>
-      <div class="cform__field">
-        <label class="cform__label" for="wm-lastname">Nachname</label>
-        <input class="cform__input" id="wm-lastname" name="lastname" type="text" autocomplete="family-name" required>
-      </div>
-      <div class="cform__field">
-        <label class="cform__label" for="wm-company">Firma</label>
-        <input class="cform__input" id="wm-company" name="company" type="text" autocomplete="organization" required>
-      </div>
-      <div class="cform__field">
-        <label class="cform__label" for="wm-email">E-Mail</label>
-        <input class="cform__input" id="wm-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="cform__field">
-        <label class="cform__label" for="wm-phone">Telefonnummer</label>
-        <input class="cform__input" id="wm-phone" name="phone" type="tel" autocomplete="tel" required>
-      </div>
-      <label class="cform__consent">
-        <input type="checkbox" id="wm-consent" required>
-        <span>Mit Klick auf „Zusage senden" bestätige ich, dass ich die <a href="https://www.schumms.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis genommen habe.</span>
-      </label>
-      <button class="cform__submit" type="submit">Zusage senden</button>
-    </form>
-
-    <p id="wm-error" class="error-box">Das hat leider nicht geklappt. Schreib uns gern direkt an <a href="mailto:hello@schumms.com">hello@schumms.com</a>.</p>
   </section>
 </main>
 
@@ -399,57 +360,6 @@ img { max-width: 100%; }
     });
   }
   initHiddenForm();
-
-  // Custom-Form → HubSpot Forms API
-  var form = document.getElementById("wm-form");
-  var successBox = document.getElementById("wm-success");
-  var errorBox = document.getElementById("wm-error");
-
-  function getHutk() {
-    var m = document.cookie.match(/hubspotutk=([^;]+)/);
-    return m ? m[1] : undefined;
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    errorBox.style.display = "none";
-
-    var fields = [
-      { name: "anrede", value: document.getElementById("wm-anrede").value },
-      { name: "firstname", value: document.getElementById("wm-firstname").value },
-      { name: "lastname", value: document.getElementById("wm-lastname").value },
-      { name: "company", value: document.getElementById("wm-company").value },
-      { name: "email", value: document.getElementById("wm-email").value },
-      { name: "phone", value: document.getElementById("wm-phone").value }
-    ];
-
-    var context = {
-      pageUri: window.location.href,
-      pageName: "Wintermarkt — Danke an Hersteller"
-    };
-    var hutk = getHutk();
-    if (hutk) context.hutk = hutk;
-
-    fetch("https://api.hsforms.com/submissions/v3/integration/submit/146949753/b27062ac-c854-41de-bee6-a6034ec9686e", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fields: fields, context: context })
-    }).then(function (resp) {
-      if (resp.ok) {
-        form.style.display = "none";
-        successBox.style.display = "block";
-        successBox.scrollIntoView({ behavior: "smooth", block: "center" });
-        if (window.dataLayer) {
-          window.dataLayer.push({ event: "formSubmission", formId: "b27062ac-c854-41de-bee6-a6034ec9686e" });
-        }
-      } else {
-        errorBox.style.display = "block";
-      }
-    }).catch(function () {
-      errorBox.style.display = "block";
-    });
-  });
 })();
 </script>
 </body>
