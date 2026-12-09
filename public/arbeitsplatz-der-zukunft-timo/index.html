@@ -208,10 +208,11 @@ a:hover{color:var(--green-700)}
 .hero__lead{font-weight:400;font-size:1.15rem;line-height:1.55;margin-top:28px;max-width:46ch;color:var(--grey-100)}
 .hero__cta{margin-top:34px}
 .hero__photo{position:relative;overflow:hidden}
-/* Volle Portrait-Höhe: ganzes Bild sichtbar (contain), rechtsbündig — plus Schwarz→Transparent-Gradient
-   von links für den fließenden Übergang Foto → Hintergrundfarbe (Katrina, Dez 2026) */
+/* Foto füllt die rechte Spalte komplett (fast die Hälfte des Headers), Format auf allen
+   Varianten gleich: cover ohne Verzerrung, Ausschnitt von oben (Kopf) nach unten,
+   plus Schwarz→Transparent-Gradient von links für den fließenden Übergang (Katrina, Dez 2026) */
 .hero__photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--page-band-dark) 0%,rgba(20,32,28,0) 55%);pointer-events:none}
-.hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center;display:block}
+.hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 @media(max-width:760px){.hero__title{margin-top:24px}}
 
 /* planning questions */
