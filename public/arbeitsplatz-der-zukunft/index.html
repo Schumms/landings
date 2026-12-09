@@ -191,24 +191,22 @@ a:hover{color:var(--green-700)}
 .checkfield{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--text-secondary);line-height:1.5}
 .checkfield input{margin-top:2px;flex-shrink:0;width:20px;height:20px;accent-color:var(--sur-ink)}
 
-/* hero */
-.hero{background-color:var(--page-band-dark)}
-.hero .container{padding-top:28px;padding-bottom:84px}
+/* hero — Vollbild-Split (Katrina, Dez 2026): Textspalte links, Foto rechts edge-to-edge
+   bis zum Viewport-Rand und durchgehend bis zum Hero-Boden */
+.hero{background-color:var(--page-band-dark);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%)}
+.hero__text{padding:28px clamp(24px,6vw,96px) 84px}
 .hero__logos{display:flex;align-items:center;gap:16px;max-width:100%}
 .hero__logo{height:26px;width:auto;display:block;object-fit:contain;flex:0 1 auto;min-width:0}
 .hero__logo--vitra{height:26px}
 .hero__logo-x{font-weight:700;font-size:2rem;line-height:1;color:rgba(255,255,255,.7);flex-shrink:0}
-.hero__grid{margin-top:112px;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:56px;align-items:stretch}
-.hero__title{font-weight:900;font-size:clamp(2.4rem,5vw,4.1rem);line-height:.98;letter-spacing:-.02em;margin-top:22px;max-width:18ch;color:var(--sur-paper)}
+.hero .eyebrow{display:flex}
+.hero__title{font-weight:900;font-size:clamp(2.4rem,5vw,4.1rem);line-height:.98;letter-spacing:-.02em;margin-top:112px;max-width:18ch;color:var(--sur-paper)}
 .hero__title em{font-style:normal;color:var(--sur-green)}
 .hero__lead{font-weight:400;font-size:1.15rem;line-height:1.55;margin-top:28px;max-width:46ch;color:var(--grey-100)}
 .hero__cta{margin-top:34px}
-/* Hero-Foto: Vollbild über die rechte Seite (Katrina, Dez 2026) — edge-to-edge
-   bis zum rechten Rand und bis zum Hero-Boden, keine eingerahmte Foto-Karte */
-.hero .eyebrow{display:flex}
-.hero__photo{width:100%;height:100%;position:relative;overflow:hidden;margin-right:-32px;margin-bottom:-84px}
+.hero__photo{position:relative;overflow:hidden}
 .hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-@media(max-width:760px){.hero__grid{margin-top:64px}.hero__photo{height:auto;aspect-ratio:4/3}}
+@media(max-width:760px){.hero__title{margin-top:24px}}
 
 /* planning questions */
 .questions{background:var(--page-band-dark)}
@@ -294,10 +292,11 @@ body{overflow-x:hidden;max-width:100vw}
 html{scroll-behavior:smooth}
 
 @media(max-width:860px){
-  /* Hero: Bild über Text (etabliertes Mobile-Muster) */
-  .hero__grid{display:flex;flex-direction:column-reverse;gap:36px;margin-top:56px}
-  .hero__photo{order:-1;height:auto;aspect-ratio:4/3;min-height:0;margin-inline:-20px;margin-bottom:-56px}
-  .hero .container{padding-bottom:56px}
+  /* Hero: Foto über Text (etabliertes Mobile-Muster), Vollbreite */
+  .hero{display:flex;flex-direction:column}
+  .hero__photo{order:-1;height:auto;aspect-ratio:4/3;min-height:0}
+  .hero__text{padding:28px 20px 56px}
+  .hero__title{margin-top:24px}
   .hero__lead{font-size:1.05rem}
   /* Section-Padding halbieren */
   .questions .container,.proof .container,.faq .container{padding-block:56px}
@@ -338,24 +337,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
 <!-- 1 · HERO -->
-<section class="hero" id="sr-hero"><div class="container">
-  <div class="hero__logos">
-    <img class="hero__logo" data-component="Logo" data-component-variant="white" src="images/sur-logo-white.webp" alt="Schumm und Rösch" width="1000" height="84" loading="eager" decoding="async">
-    <span class="hero__logo-x" aria-hidden="true">&times;</span>
-    <img class="hero__logo hero__logo--vitra" src="images/vitra-logo-white.svg" alt="Vitra" width="199" height="65" loading="eager" decoding="async">
-  </div>
-  <div class="hero__grid">
-    <div>
-      <span class="eyebrow" data-component="Eyebrow" data-component-variant="green" style="color:var(--sur-green)"><i></i>Arbeitsplatz 2030</span>
-      <h1 class="hero__title">Wie sieht der <br>Arbeitsplatz <em>2030</em> aus?</h1>
-      <p class="hero__lead">Im kostenlosen Analyse-Call prüfen wir, wo dein Büro heute steht — und was es braucht, um 2030 noch zu funktionieren. Ehrlich, konkret, unverbindlich.</p>
-      <div class="hero__cta"><a class="btn btn--primary btn--lg" data-component="Button" data-component-variant="primary/lg" href="#kontakt">Kostenlosen Analyse-Call buchen →</a></div>
+<section class="hero" id="sr-hero">
+  <div class="hero__text">
+    <div class="hero__logos">
+      <img class="hero__logo" data-component="Logo" data-component-variant="white" src="images/sur-logo-white.webp" alt="Schumm und Rösch" width="1000" height="84" loading="eager" decoding="async">
+      <span class="hero__logo-x" aria-hidden="true">&times;</span>
+      <img class="hero__logo hero__logo--vitra" src="images/vitra-logo-white.svg" alt="Vitra" width="199" height="65" loading="eager" decoding="async">
     </div>
-    <div class="hero__photo">
-      <img data-component="Figure" src="images/susanne-hero.webp" alt="Susanne Busshart, Geschäftsführerin von Schumm und Rösch, im Showroom vor der Moodboard-Wand" width="508" height="915" fetchpriority="high" decoding="async">
-    </div>
+    <span class="eyebrow" data-component="Eyebrow" data-component-variant="green" style="color:var(--sur-green)"><i></i>Arbeitsplatz 2030</span>
+    <h1 class="hero__title">Wie sieht der <br>Arbeitsplatz <em>2030</em> aus?</h1>
+    <p class="hero__lead">Im kostenlosen Analyse-Call prüfen wir, wo dein Büro heute steht — und was es braucht, um 2030 noch zu funktionieren. Ehrlich, konkret, unverbindlich.</p>
+    <div class="hero__cta"><a class="btn btn--primary btn--lg" data-component="Button" data-component-variant="primary/lg" href="#kontakt">Kostenlosen Analyse-Call buchen →</a></div>
   </div>
-</div></section>
+  <div class="hero__photo">
+    <img data-component="Figure" src="images/susanne-hero.webp" alt="Susanne Busshart, Geschäftsführerin von Schumm und Rösch, im Showroom vor der Moodboard-Wand" width="508" height="915" fetchpriority="high" decoding="async">
+  </div>
+</section>
 
 <!-- 2 · PLANUNGSFRAGEN -->
 <section class="questions" id="sr-questions"><div class="container">
