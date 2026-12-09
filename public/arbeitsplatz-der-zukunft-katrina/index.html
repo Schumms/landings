@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://landing.schumms.com/arbeitsplatz-der-zukunft-katrina/">
 <meta name="robots" content="noindex,follow">
 <meta name="author" content="Schumm und Rösch Planen + Einrichten GmbH">
-<meta name="theme-color" content="#133F42">
+<meta name="theme-color" content="#14201C">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Arbeitsplatz 2030 — Büroplanung | Schumm &amp; Rösch">
@@ -148,7 +148,7 @@
   --container-max:1200px;
 
   /* PAGE-LEVEL, NOT design-system tokens — hard-coded in the source design. See README › Tokens. */
-  --page-band-dark:#133F42;   /* hero + Kontakt background */
+  --page-band-dark:#14201C;   /* dunkle Grundfarbe ~80% der Seite (Katrina, Dez 2026) */
   --page-band-grey:#F1F1F1;   /* statement + FAQ background */
 }
 @font-face{font-family:"Buenos Aires";src:url("fonts/BuenosAires-Light.woff2") format("woff2");font-weight:300;font-display:swap}
@@ -220,15 +220,15 @@ a:hover{color:var(--green-700)}
 .qcard__text{font-weight:400;font-size:.98rem;line-height:1.5;color:var(--text-secondary);margin-top:8px}
 
 /* process */
-.process{background:#fff}
+.process{background:var(--page-band-dark)}
 .process .container{padding-block:96px;display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:64px}
-.process__title{font-weight:900;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin-top:20px;max-width:16ch}
+.process__title{font-weight:900;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin-top:20px;max-width:16ch;color:var(--sur-paper)}
 .process__title span{color:var(--sur-green)}
-.stage{display:grid;grid-template-columns:32px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--border-subtle)}
-.stage__n{width:32px;height:32px;border-radius:50%;background:var(--sur-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
-.stage__title{font-weight:700;font-size:1.2rem}
-.stage__desc{font-weight:400;font-size:1rem;line-height:1.55;color:var(--text-secondary);margin-top:8px;max-width:60ch}
-.process__note{font-weight:700;font-size:1rem;color:var(--sur-ink);padding-top:28px;border-top:1px solid var(--border-subtle)}
+.stage{display:grid;grid-template-columns:32px 1fr;gap:20px;padding:28px 0;border-top:1px solid rgba(255,255,255,.16)}
+.stage__n{width:32px;height:32px;border-radius:50%;background:var(--jacket-red-lift);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.stage__title{font-weight:700;font-size:1.2rem;color:var(--sur-paper)}
+.stage__desc{font-weight:400;font-size:1rem;line-height:1.55;color:var(--grey-100);margin-top:8px;max-width:60ch}
+.process__note{font-weight:700;font-size:1rem;color:var(--sur-paper);padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
 @media(max-width:900px){.process .container{grid-template-columns:1fr;gap:40px}}
 
 /* Unsere Kunden */
@@ -280,7 +280,7 @@ a:hover{color:var(--green-700)}
 [hidden]{display:none!important}
 @media(max-width:480px){.cform__row{grid-template-columns:1fr}}
 
-.footer{background:var(--sur-ink);color:#fff}
+.footer{background:var(--sur-ink);color:#fff;border-top:1px solid rgba(255,255,255,.16)}
 .footer .container{padding-block:56px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 .footer__tag{color:rgba(255,255,255,.55);font-size:.9rem;margin-top:16px;max-width:34ch}
 .footer__meta{display:flex;flex-direction:column;gap:8px;align-items:flex-end;font-size:.85rem;color:rgba(255,255,255,.6)}
