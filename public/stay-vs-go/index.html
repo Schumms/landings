@@ -161,6 +161,10 @@ img, picture, video, svg { border-radius: 0; }
   transition: border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
 }
 .field input:focus, .field select:focus { border-color: #133F42; box-shadow: var(--shadow-focus); }
+.field input.invalid, .field select.invalid { border-color: #E2542F; }
+.field input.invalid:focus, .field select.invalid:focus { border-color: #E2542F; box-shadow: var(--shadow-focus); }
+.error-msg { font-size: 0.75rem; line-height: 1.4; color: #E2542F; }
+.error-msg:not([hidden]) { display: block; }
 #reg-status { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 700; }
 #reg-status:not([hidden]) { display: block; }
 #hs-form-host { position: absolute; left: -9999px; top: 0; width: 600px; height: 1px; overflow: hidden; visibility: hidden; pointer-events: none; }
@@ -354,20 +358,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <form id="registration-form" class="reg" novalidate>
         <div class="field">
           <label for="sr-anrede">Anrede <span class="req" aria-hidden="true">*</span></label>
-          <select id="sr-anrede" name="anrede" autocomplete="honorific-prefix" required>
+          <select id="sr-anrede" name="anrede" autocomplete="honorific-prefix" required aria-describedby="err-sr-anrede">
             <option value="">Bitte auswählen</option>
             <option value="Herr">Herr</option>
             <option value="Frau">Frau</option>
             <option value="Keine Angabe">Keine Angabe</option>
           </select>
+          <span class="error-msg" id="err-sr-anrede" hidden></span>
         </div>
         <div class="field">
           <label for="sr-vorname">Vorname <span class="req" aria-hidden="true">*</span></label>
-          <input id="sr-vorname" name="firstname" type="text" autocomplete="given-name" required>
+          <input id="sr-vorname" name="firstname" type="text" autocomplete="given-name" required aria-describedby="err-sr-vorname">
+          <span class="error-msg" id="err-sr-vorname" hidden></span>
         </div>
         <div class="field">
           <label for="sr-nachname">Nachname <span class="req" aria-hidden="true">*</span></label>
-          <input id="sr-nachname" name="lastname" type="text" autocomplete="family-name" required>
+          <input id="sr-nachname" name="lastname" type="text" autocomplete="family-name" required aria-describedby="err-sr-nachname">
+          <span class="error-msg" id="err-sr-nachname" hidden></span>
         </div>
         <div class="field">
           <label for="sr-firma">Unternehmensname</label>
@@ -375,11 +382,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="field">
           <label for="sr-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
-          <input id="sr-email" name="email" type="email" autocomplete="email" required>
+          <input id="sr-email" name="email" type="email" autocomplete="email" required aria-describedby="err-sr-email">
+          <span class="error-msg" id="err-sr-email" hidden></span>
         </div>
         <div class="field">
           <label for="sr-telefon">Telefonnummer <span class="req" aria-hidden="true">*</span></label>
-          <input id="sr-telefon" name="phone" type="tel" autocomplete="tel" required>
+          <input id="sr-telefon" name="phone" type="tel" autocomplete="tel" required aria-describedby="err-sr-telefon">
+          <span class="error-msg" id="err-sr-telefon" hidden></span>
         </div>
         <button type="submit" class="btn btn--lg btn--full">Jetzt anmelden</button>
         <p class="consent-note">Mit einem Klick auf „Jetzt anmelden“ nehme ich die <a href="https://cdn.prod.website-files.com/68c2c99d8f9665630c14287f/693ad5f43ed2eb693a239718_Veranstaltungsbedigungen%20202508.pdf" target="_blank" rel="noopener">Veranstaltungsbedingungen</a> an und bestätige, dass ich die <a href="https://www.schumms.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis genommen habe.</p>
@@ -444,6 +453,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var host = document.getElementById("hs-form-host");
   function show(key) { out.textContent = STATUS[key]; out.hidden = false; }
 
+  /* ---- Sichtbare Feld-Validierung mit Fehler-Markierung ---- */
+  var REQUIRED = ["anrede", "firstname", "lastname", "email", "phone"];
+  var MSG = {
+    anrede: "Bitte wähle eine Anrede aus.",
+    firstname: "Bitte gib deinen Vornamen ein.",
+    lastname: "Bitte gib deinen Nachnamen ein.",
+    email: "Bitte gib eine gültige E-Mail-Adresse ein.",
+    phone: "Bitte gib deine Telefonnummer ein."
+  };
+  function setError(name, msg) {
+    var el = form.elements[name];
+    if (!el) return;
+    var span = document.getElementById("err-" + el.id);
+    el.classList.add("invalid");
+    el.setAttribute("aria-invalid", "true");
+    if (span) { span.textContent = msg; span.hidden = false; }
+  }
+  function clearError(name) {
+    var el = form.elements[name];
+    if (!el) return;
+    var span = document.getElementById("err-" + el.id);
+    el.classList.remove("invalid");
+    el.removeAttribute("aria-invalid");
+    if (span) span.hidden = true;
+  }
+  function clearAllErrors() { REQUIRED.forEach(clearError); }
+
+  /* Fehler verschwindet, sobald das Feld korrigiert wird */
+  REQUIRED.forEach(function (name) {
+    var el = form.elements[name];
+    if (!el) return;
+    ["input", "change"].forEach(function (evt) {
+      el.addEventListener(evt, function () { if (el.checkValidity()) clearError(name); });
+    });
+  });
+
   var tries = 0;
   (function init() {
     if (window.hbspt && host) {
@@ -452,6 +497,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         portalId: PORTAL_ID, formId: FORM_ID, region: REGION, target: "#hs-form-host",
         onFormSubmitted: function () {
           form.reset();
+          clearAllErrors();
           show("ok");
           if (window.dataLayer) { window.dataLayer.push({ event: "hs_form_submitted", form_name: "Stay vs Go Anmeldung" }); }
         }
@@ -462,6 +508,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     out.hidden = true;
+
+    /* Schritt 1: sichtbare Felder prüfen — Fehler direkt am Feld markieren */
+    var firstBad = null;
+    REQUIRED.forEach(function (name) {
+      var el = form.elements[name];
+      if (!el) return;
+      if (!el.checkValidity()) {
+        setError(name, MSG[name]);
+        if (!firstBad) firstBad = el;
+      } else {
+        clearError(name);
+      }
+    });
+    if (firstBad) {
+      show("invalid");
+      firstBad.focus();
+      return;
+    }
+
+    /* Schritt 2: alles gültig — an das unsichtbare HubSpot-Formular übergeben */
     var ifr = host.querySelector("iframe");
     var doc = null;
     try { doc = ifr ? ifr.contentDocument : null; } catch (_) {}
@@ -481,7 +547,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     submitBtn.click();
     setTimeout(function () {
-      if (out.hidden && root.querySelector(".hs-error-msgs, .hs-error-msg, input.invalid, select.invalid")) show("invalid");
+      if (out.hidden && root.querySelector(".hs-error-msgs, .hs-error-msg, input.invalid, select.invalid")) {
+        show("invalid");
+        /* HubSpot-Fehler auf die sichtbaren Felder zurückmelden */
+        REQUIRED.forEach(function (name) {
+          var dst = root.querySelector('[name="' + name + '"]');
+          if (dst && (dst.classList.contains("invalid") || (dst.closest && dst.closest(".hs-form-invalid")))) {
+            setError(name, MSG[name]);
+          }
+        });
+      }
     }, 1200);
   });
 </script>
