@@ -150,6 +150,10 @@ img, picture, video, svg { border-radius: 0; }
 .reg { display: flex; flex-direction: column; gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-family: var(--font-brand); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-secondary); }
+.req { color: var(--sur-orange); }
+.consent-note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--text-secondary); text-wrap: pretty; }
+.consent-note a { color: #133F42; text-decoration: underline; }
+.consent-note a:hover { color: #009B74; }
 .field input, .field select {
   font-family: var(--font-brand); font-size: 0.9375rem; font-weight: 400; color: #133F42;
   background: #fff; padding: 11px 14px; border: 1.5px solid var(--border-default);
@@ -349,35 +353,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="background:#fff;padding:clamp(24px,3.5vw,40px);display:flex;flex-direction:column;gap:20px">
       <form id="registration-form" class="reg" novalidate>
         <div class="field">
-          <label for="sr-anrede">Anrede</label>
+          <label for="sr-anrede">Anrede <span class="req" aria-hidden="true">*</span></label>
           <select id="sr-anrede" name="anrede" autocomplete="honorific-prefix" required>
-            <option value="">Bitte wählen</option>
+            <option value="">Bitte auswählen</option>
             <option value="Herr">Herr</option>
             <option value="Frau">Frau</option>
             <option value="Keine Angabe">Keine Angabe</option>
           </select>
         </div>
         <div class="field">
-          <label for="sr-vorname">Vorname</label>
+          <label for="sr-vorname">Vorname <span class="req" aria-hidden="true">*</span></label>
           <input id="sr-vorname" name="firstname" type="text" autocomplete="given-name" required>
         </div>
         <div class="field">
-          <label for="sr-nachname">Nachname</label>
+          <label for="sr-nachname">Nachname <span class="req" aria-hidden="true">*</span></label>
           <input id="sr-nachname" name="lastname" type="text" autocomplete="family-name" required>
         </div>
         <div class="field">
-          <label for="sr-firma">Firma</label>
+          <label for="sr-firma">Unternehmensname</label>
           <input id="sr-firma" name="company" type="text" autocomplete="organization">
         </div>
         <div class="field">
-          <label for="sr-email">E-Mail</label>
+          <label for="sr-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
           <input id="sr-email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="sr-telefon">Telefon</label>
+          <label for="sr-telefon">Telefonnummer <span class="req" aria-hidden="true">*</span></label>
           <input id="sr-telefon" name="phone" type="tel" autocomplete="tel" required>
         </div>
         <button type="submit" class="btn btn--lg btn--full">Jetzt anmelden</button>
+        <p class="consent-note">Mit einem Klick auf „Jetzt anmelden“ nehme ich die <a href="https://cdn.prod.website-files.com/68c2c99d8f9665630c14287f/693ad5f43ed2eb693a239718_Veranstaltungsbedigungen%20202508.pdf" target="_blank" rel="noopener">Veranstaltungsbedingungen</a> an und bestätige, dass ich die <a href="https://www.schumms.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis genommen habe.</p>
       </form>
       <p id="reg-status" role="status" aria-live="polite" hidden></p>
       <div id="hs-form-host" aria-hidden="true"></div>
