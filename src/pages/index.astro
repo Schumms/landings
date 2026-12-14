@@ -146,22 +146,6 @@ const columns = [
                       <span class="index__badge index__badge--live">Live</span>
                     </li>
                   ))}
-                  {col.drafts.length > 0 && col.live.length > 0 && (
-                    <li class="index__divider" aria-hidden="true">
-                      <span>In Arbeit</span>
-                    </li>
-                  )}
-                  {col.drafts.map((entry) => (
-                    <li class="divider-list__item index__item">
-                      <div class="index__entry">
-                        <a class="index__link" href={`/${entry.slug}/`}>
-                          {entry.title}
-                        </a>
-                        <span class="index__slug">/{entry.slug}</span>
-                      </div>
-                      <span class="index__badge index__badge--draft">Entwurf</span>
-                    </li>
-                  ))}
                 </ul>
               ) : (
                 <p class="index__empty">— Noch keine Seiten</p>
@@ -170,6 +154,41 @@ const columns = [
           ))
         }
       </div>
+
+      {columns.some((col) => col.drafts.length > 0) && (
+        <div class="index__hr" aria-hidden="true">
+          <span>In Arbeit</span>
+        </div>
+      )}
+
+      {columns.some((col) => col.drafts.length > 0) && (
+        <div class="index__grid index__grid--drafts">
+          {
+            columns.map((col) => (
+              <section class="index__col index__col--draft">
+                <h3 class="index__draft-col-title">{col.title}</h3>
+                {col.drafts.length > 0 ? (
+                  <ul class="index__list divider-list" role="list">
+                    {col.drafts.map((entry) => (
+                      <li class="divider-list__item index__item">
+                        <div class="index__entry">
+                          <a class="index__link" href={`/${entry.slug}/`}>
+                            {entry.title}
+                          </a>
+                          <span class="index__slug">/{entry.slug}</span>
+                        </div>
+                        <span class="index__badge index__badge--draft">Entwurf</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="index__empty">—</p>
+                )}
+              </section>
+            ))
+          }
+        </div>
+      )}
 
       <p class="index__note">
         <a href={brand.url}>Zurück zu schumms.com</a>
@@ -265,15 +284,16 @@ const columns = [
     color: var(--color-text-muted);
   }
 
-  /* Waagerechte Trennlinie innerhalb der Spalte: Live oben, Entwürfe darunter */
-  .index__divider {
+  /* Eine durchgehende waagerechte Linie über alle Spalten:
+     Live-Seiten darüber, inaktive Seiten darunter */
+  .index__hr {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 1.25rem 0 0.75rem;
+    margin-top: 3rem;
   }
 
-  .index__divider span {
+  .index__hr span {
     font-size: var(--text-xs);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--tracking-wide);
@@ -282,11 +302,30 @@ const columns = [
     flex-shrink: 0;
   }
 
-  .index__divider::after {
+  .index__hr::after {
     content: '';
     flex: 1;
     height: 2px;
     background: var(--color-line);
+  }
+
+  /* Inaktive Seiten darunter — gleiche Spalten wie oben */
+  .index__grid--drafts {
+    margin-top: 0;
+    gap: clamp(1.5rem, 3.5vw, 4rem);
+  }
+
+  .index__draft-col-title {
+    margin-top: 1.5rem;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .index__col--draft .index__link {
+    opacity: 0.7;
   }
 
   .index__item:has(.index__badge--draft) .index__link {
