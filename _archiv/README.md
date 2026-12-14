@@ -11,6 +11,9 @@ von Astro **nicht** gebaut und **nicht** deployed — die URLs sind offline (404
 | `wintermarkt` | Wintermarkt bei Schumm & Rösch — Danke an Hersteller | Event vorbei (war ausgebucht) |
 | `winterzauber-kunden` | Winterzauber bei Schumm & Rösch — Danke an unsere Kunden | Event vorbei |
 | `ladies-lounge` | Ladies Lounge — Pretty in Pink × Thonet | Event vorbei |
+| `bauen-im-bestand-thonet` | Bauen im Bestand × Thonet — 03.09. in Wiesbaden | Event vorbei |
+| `hr-summit-wiesbaden` | Die Zukunft arbeitet anders — HR Summit Wiesbaden (Oktober 2026) | Event vorbei |
+| `good-lighting` | Good Light meets Creative Work — 26.11.2026 | Event vorbei |
 
 ## Wieder aktivieren (z.B. Wintermarkt nächsten Dezember)
 
