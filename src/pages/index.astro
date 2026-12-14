@@ -99,10 +99,18 @@ const byCategory = (cat) =>
   [...mdEntries, ...filteredBundled].filter((e) => e.category === cat).sort(sortEntries);
 
 const columns = [
-  { key: 'standard', title: 'SuR Standard', pages: byCategory('standard') },
-  { key: 'events', title: 'Events', pages: byCategory('events') },
-  { key: 'kampagnen', title: 'Kampagnen', pages: byCategory('kampagnen') },
-];
+  { key: 'standard', title: 'SuR Standard' },
+  { key: 'events', title: 'Events' },
+  { key: 'kampagnen', title: 'Kampagnen' },
+].map((col) => {
+  const pages = byCategory(col.key);
+  return {
+    ...col,
+    pages,
+    live: pages.filter((p) => p.live),
+    drafts: pages.filter((p) => !p.live),
+  };
+});
 ---
 
 <BaseLayout
@@ -127,7 +135,7 @@ const columns = [
               <h2 class="index__section-title">{col.title}</h2>
               {col.pages.length > 0 ? (
                 <ul class="index__list divider-list" role="list">
-                  {col.pages.map((entry) => (
+                  {col.live.map((entry) => (
                     <li class="divider-list__item index__item">
                       <div class="index__entry">
                         <a class="index__link" href={`/${entry.slug}/`}>
@@ -135,11 +143,23 @@ const columns = [
                         </a>
                         <span class="index__slug">/{entry.slug}</span>
                       </div>
-                      <span
-                        class={`index__badge ${entry.live ? 'index__badge--live' : 'index__badge--draft'}`}
-                      >
-                        {entry.live ? 'Live' : 'Entwurf'}
-                      </span>
+                      <span class="index__badge index__badge--live">Live</span>
+                    </li>
+                  ))}
+                  {col.drafts.length > 0 && col.live.length > 0 && (
+                    <li class="index__divider" aria-hidden="true">
+                      <span>In Arbeit</span>
+                    </li>
+                  )}
+                  {col.drafts.map((entry) => (
+                    <li class="divider-list__item index__item">
+                      <div class="index__entry">
+                        <a class="index__link" href={`/${entry.slug}/`}>
+                          {entry.title}
+                        </a>
+                        <span class="index__slug">/{entry.slug}</span>
+                      </div>
+                      <span class="index__badge index__badge--draft">Entwurf</span>
                     </li>
                   ))}
                 </ul>
@@ -243,6 +263,30 @@ const columns = [
 
   .index__badge--draft {
     color: var(--color-text-muted);
+  }
+
+  /* Waagerechte Trennlinie innerhalb der Spalte: Live oben, Entwürfe darunter */
+  .index__divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 0 0.75rem;
+  }
+
+  .index__divider span {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .index__divider::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--color-line);
   }
 
   .index__item:has(.index__badge--draft) .index__link {
