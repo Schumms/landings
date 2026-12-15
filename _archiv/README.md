@@ -14,6 +14,9 @@ von Astro **nicht** gebaut und **nicht** deployed — die URLs sind offline (404
 | `bauen-im-bestand-thonet` | Bauen im Bestand × Thonet — 03.09. in Wiesbaden | Event vorbei |
 | `hr-summit-wiesbaden` | Die Zukunft arbeitet anders — HR Summit Wiesbaden (Oktober 2026) | Event vorbei |
 | `good-lighting` | Good Light meets Creative Work — 26.11.2026 | Event vorbei |
+| `koenig-neurath-active-t` | ACTIVE.T SE Steh-Sitz-Arbeitsplatz — in ca. 15 Werktagen × K+N | Kampagne beendet (Katrina, 14.12.2026) |
+| `koenig-neurath` | ASAP Schnell-Lieferprogramm — König + Neurath × Schumm & Rösch | Kampagne beendet (Katrina, 14.12.2026) |
+| `hr-ticket-verlosung` | HR Ticket Verlosung | Verlosung abgeschlossen (Katrina, 14.12.2026) |
 
 ## Wieder aktivieren (z.B. Wintermarkt nächsten Dezember)
 
